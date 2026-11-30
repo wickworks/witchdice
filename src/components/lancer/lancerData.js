@@ -672,7 +672,15 @@ export function getModdedWeaponData(weapon) {
     }
 
     // Say what the effect will be ahead of time.
-    weaponData.effect = [weaponData.effect, weaponData.on_hit.detail].filter(effect => effect).join(' ')
+    let effect_candidates = [weaponData.effect];
+    if ('on_hit' in weaponData) {
+      if (typeof (weaponData.on_hit) == "string") {
+        effect_candidates.push(weaponData.on_hit);
+      } else if ('detail' in weaponData.on_hit) {
+        effect_candidates.push(weaponData.on_hit.detail);
+      }
+    }
+    weaponData.effect = effect_candidates.filter(effect => effect).join(' ')
 
   // Normal weapon
   } else {
