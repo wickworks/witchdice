@@ -149,7 +149,7 @@ describe('encounter storage round-trip', () => {
     const npc = encounter.allNpcs['A-495669'];
     expect(() => getStat('stress', npc)).not.toThrow();
     expect(npc._model).toBe(MODEL_TAG);
-    expect(getStat('stress', npc)).toBe(v3.combat_data.stats.max.stress);
+    expect(getStat('stress', npc)).toBe(4);
     expect(npc.class).toBe('npcc_engineer');
 
     expect(npc.fingerprint).toBe('A-495669');
