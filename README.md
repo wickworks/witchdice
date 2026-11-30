@@ -34,6 +34,10 @@ firebase deploy --only hosting:main
 
 firebase deploy --only hosting:old
 
+# run tests
+
+npm run test
+
 
 ### NEW ENVIRONMENT ###
 - create a .env file in the root directory:
