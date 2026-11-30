@@ -205,5 +205,17 @@ export function parseCompconNpc(raw: any): DomainNpc {
     items: itemsFromV3(features, src.tier),
   };
 
+  npc.items.forEach((item: any) => {
+    if ('bonuses' in item.data && item.data.bonuses !== undefined) {
+      item.data.bonuses.map((bonus: any) => {
+        if (bonus.id in npc.stats.bonuses) {
+          npc.stats.bonuses[bonus.id] += bonus.val
+        } else {
+          npc.stats.bonuses[bonus.id] = bonus.val
+        }
+      })
+    }
+  });
+
   return NpcSchema.parse(npc);
 }
