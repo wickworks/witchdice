@@ -14,6 +14,13 @@ const ChangeLog = () => {
 
       {isOpen &&
         <div className="change-container">
+          <div className='version-label'>v2.0.2 — November 2026</div>
+          <ul>
+            <li>Fixed several crashes with several mech weapon descriptions.</li>
+            <li>Fixed NPC template stat bonuses not being applied (e.g. activations, structure/stress, HP) — "Ready and Waiting".</li>
+            <li>Fixed several descriptions that were not showing their text.</li>
+          </ul>
+
           <div className='version-label'>v2.0.0–1 — Sept 2026</div>
           <ul>
             <li>Added v3 support for pilots and NPCs from COMP/CON. This will likely break some existing data, but LCPs should no longer be required.</li>
