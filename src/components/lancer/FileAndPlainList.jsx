@@ -86,7 +86,7 @@ const FileList = ({
               :
                 <label>
                   Upload file
-                  <input type="file" accept={acceptFileType} onChange={onFileChange} />
+                  <input type="file" accept={acceptFileType} onChange={onFileChange} multiple/>
                 </label>
               }
 

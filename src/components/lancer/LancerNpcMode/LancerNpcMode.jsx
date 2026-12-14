@@ -125,7 +125,7 @@ const LancerNpcMode = ({
   // =============== NPC ROSTER ==================
 
   const createNewNpcs = (npcList) => {
-    let newNpcLibrary = {...npcLibrary}
+    let newNpcLibrary = { ...npcLibrary }
 
     npcList.forEach(npc => {
       // sanity-check the npc file
@@ -169,28 +169,46 @@ const LancerNpcMode = ({
     saveNpcLibrary(newNpcLibrary);
   }
 
-  const uploadNpcFile = e => {
-    const fileName = e.target.files[0].name
+  const uploadNpcFiles = e => {
+    const fileCount = e.target.files.length;
+    
+    const newNpcArray = [];
+    let filesLoaded = 0;
 
-    const fileReader = new FileReader();
-    fileReader.readAsText(e.target.files[0], "UTF-8");
-    fileReader.onload = e => {
+    for (let i = 0; i < fileCount; i++) {
+      const file = e.target.files[i];
+      const fileName = file.name;
+      
+      const fileReader = new FileReader();
+      fileReader.onload = e => {
 
-      console.log('fileName',fileName);
+        console.log('fileName',fileName);
 
-      if (fileName.endsWith('.compcon')) {
-        const npcArray = npcsFromCompconBackup(JSON.parse(e.target.result))
-        if (npcArray.length > 0) {
-          createNewNpcs(npcArray)
+        if (fileName.endsWith('.compcon')) {
+          const npcArray = npcsFromCompconBackup(JSON.parse(e.target.result))
+          if (npcArray.length > 0) {
+            newNpcArray.concat(npcArray);
+          } else {
+            console.error('No NPCs found in COMP/CON backup')
+          }
+
+        // single json npc; just create it
         } else {
-          console.error('No NPCs found in COMP/CON backup')
+          newNpcArray.push(JSON.parse(e.target.result));
         }
-
-      // single json npc; just create it
-      } else {
-        createNewNpcs( [JSON.parse(e.target.result)] )
+        filesLoaded++;
+        if (filesLoaded == fileCount) {
+          createNewNpcs(newNpcArray);
+        }
+      };
+      fileReader.onerror = e => {
+        filesLoaded++;
+        if (filesLoaded == fileCount) {
+          createNewNpcs(newNpcArray);
+        }
       }
-    };
+      fileReader.readAsText(file, "UTF-8");
+    }
   }
 
   const importAllNpcsFromUserID = (userID) => {
@@ -431,7 +449,7 @@ const LancerNpcMode = ({
               title='NPC'
               extraClass='npcs'
               acceptFileType='application/JSON,.compcon'
-              onFileUpload={uploadNpcFile}
+              onFileUpload={uploadNpcFiles}
               //onShareCodePaste={importAllNpcsFromUserID}
               //shareCodeLength={EXAMPLE_IDENTITYID.length}
               //shareCodeName={'comp/con identityid'}
@@ -441,7 +459,7 @@ const LancerNpcMode = ({
                 <>
                   Options for importing NPCs:
                   <ul>
-                    <li>Upload a single npc data file (.json)</li>
+                    <li>Upload npc data files (.json)</li>
                     <li>Upload a full data backup (.compcon)</li>
                     {/*<li>
                       Enter your <span className='hover-help'>COMP/CON
