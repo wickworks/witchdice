@@ -19,6 +19,15 @@ const MechanicsList = ({
 
   function getTooltipData(data, mechanic) {
     var tooltipData = {}
+    
+    if (mechanic.stub && mechanic.stub.brew && data.id == "missing_frame") {
+      tooltipData.title = mechanic.stub.name
+      tooltipData.content = "Auto-generated stub."
+      tooltipData.flavor = "Custom content from Third-Party LCP '" + mechanic.stub.brew.LcpName + "'"
+      tooltipData.href = mechanic.stub.brew.Website
+      return tooltipData
+    }
+    
     const useCustomData = (mechanic.custom === true) || !!(mechanic.custom_desc || mechanic.custom_detail)
     if (useCustomData) {
       tooltipData.title = mechanic.id
